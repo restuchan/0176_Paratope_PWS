@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const sequelize = require('./config/database');
 
 const app = express();
 
@@ -20,9 +21,18 @@ const PORT = process.env.PORT || 3000;
 
 // Listener hanya jalan di lokal, di Vercel app cukup diekspor
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server Paratope berjalan di http://localhost:${PORT}`);
-  });
+  sequelize
+    .authenticate()
+    .then(() => {
+      console.log('Koneksi database PostgreSQL berhasil');
+      app.listen(PORT, () => {
+        console.log(`Server Paratope berjalan di http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error('Gagal terhubung ke database:', error.message);
+      process.exit(1);
+    });
 }
 
 module.exports = app;
