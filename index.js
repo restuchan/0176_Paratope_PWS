@@ -17,6 +17,7 @@ app.get('/', (req, res) => {
   });
 });
 
+app.use('/api/auth', require('./routes/authRoutes'));
 const PORT = process.env.PORT || 3000;
 
 // Listener hanya jalan di lokal, di Vercel app cukup diekspor
