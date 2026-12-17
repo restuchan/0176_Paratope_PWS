@@ -94,4 +94,77 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { register, login, buatAccessToken, buatRefreshToken };
+const refresh = async (req, res) => {
+  try {
+    const { refreshToken } = req.body;
+    if (!refreshToken) {
+      return res.status(400).json({
+        success: false,
+        message: 'refreshToken wajib diisi',
+      });
+    }
+
+    let payload;
+    try {
+      payload = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+    } catch (err) {
+      return res.status(401).json({
+        success: false,
+        message: 'Refresh token tidak valid atau sudah kedaluwarsa',
+      });
+    }
+
+    const user = await User.findByPk(payload.id);
+    if (!user || user.refresh_token !== refreshToken) {
+      return res.status(401).json({
+        success: false,
+        message: 'Refresh token tidak dikenali',
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: 'Access token berhasil diperbarui',
+      token: buatAccessToken(user),
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Terjadi kesalahan pada server',
+      error: error.message,
+    });
+  }
+};
+
+const logout = async (req, res) => {
+  try {
+    await User.update({ refresh_token: null }, { where: { id: req.user.id } });
+    return res.json({ success: true, message: 'Logout berhasil' });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Terjadi kesalahan pada server',
+      error: error.message,
+    });
+  }
+};
+
+const profil = async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id, {
+      attributes: ['id', 'nama', 'email', 'role', 'createdAt'],
+    });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+    }
+    return res.json({ success: true, data: user });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Terjadi kesalahan pada server',
+      error: error.message,
+    });
+  }
+};
+
+module.exports = { register, login, refresh, logout, profil, buatAccessToken, buatRefreshToken };
