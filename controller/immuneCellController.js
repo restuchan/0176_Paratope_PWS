@@ -75,4 +75,69 @@ const getById = async (req, res) => {
   }
 };
 
-module.exports = { getAll, getById };
+const ambilData = (body) =>
+  FIELD_BOLEH.reduce((hasil, f) => {
+    if (body[f] !== undefined) hasil[f] = body[f];
+    return hasil;
+  }, {});
+
+const create = async (req, res) => {
+  try {
+    const kosong = FIELD_WAJIB.filter((f) => !req.body[f]);
+    if (kosong.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `Field wajib diisi: ${kosong.join(', ')}`,
+      });
+    }
+    const data = await Model.create(ambilData(req.body));
+    return res.status(201).json({
+      success: true,
+      message: `${NAMA_ENTITAS} berhasil ditambahkan`,
+      data,
+    });
+  } catch (error) {
+    return tanganiError(res, error);
+  }
+};
+
+const update = async (req, res) => {
+  try {
+    const data = await Model.findByPk(req.params.id);
+    if (!data) {
+      return res.status(404).json({
+        success: false,
+        message: `${NAMA_ENTITAS} tidak ditemukan`,
+      });
+    }
+    await data.update(ambilData(req.body));
+    return res.json({
+      success: true,
+      message: `${NAMA_ENTITAS} berhasil diperbarui`,
+      data,
+    });
+  } catch (error) {
+    return tanganiError(res, error);
+  }
+};
+
+const remove = async (req, res) => {
+  try {
+    const data = await Model.findByPk(req.params.id);
+    if (!data) {
+      return res.status(404).json({
+        success: false,
+        message: `${NAMA_ENTITAS} tidak ditemukan`,
+      });
+    }
+    await data.destroy();
+    return res.json({
+      success: true,
+      message: `${NAMA_ENTITAS} berhasil dihapus`,
+    });
+  } catch (error) {
+    return tanganiError(res, error);
+  }
+};
+
+module.exports = { getAll, getById, create, update, remove };
