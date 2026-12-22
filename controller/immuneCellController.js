@@ -2,6 +2,9 @@ const { Op } = require('sequelize');
 const Model = require('../models/immuneCell');
 
 // ===== Konfigurasi entitas (satu-satunya bagian yang berubah per entitas) =====
+const INCLUDE_DETAIL = [
+  { association: 'mechanisms', through: { attributes: [] }, attributes: ['id', 'nama', 'kategori'] },
+];
 const NAMA_ENTITAS = 'Sel imun';
 const FIELD_BOLEH = ['nama', 'kategori', 'fungsi', 'karakteristik', 'deskripsi'];
 const FIELD_WAJIB = ['nama', 'kategori', 'fungsi'];
@@ -62,7 +65,7 @@ const getAll = async (req, res) => {
 
 const getById = async (req, res) => {
   try {
-    const data = await Model.findByPk(req.params.id);
+    const data = await Model.findByPk(req.params.id, { include: INCLUDE_DETAIL });
     if (!data) {
       return res.status(404).json({
         success: false,

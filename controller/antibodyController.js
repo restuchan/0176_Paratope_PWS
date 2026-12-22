@@ -2,6 +2,9 @@ const { Op } = require('sequelize');
 const Model = require('../models/antibody');
 
 // ===== Konfigurasi entitas =====
+const INCLUDE_DETAIL = [
+  { association: 'antigens', through: { attributes: [] }, attributes: ['id', 'nama', 'kategori'] },
+];
 const NAMA_ENTITAS = 'Antibodi';
 const FIELD_BOLEH = ['nama', 'struktur', 'fungsi', 'lokasi', 'karakteristik_khusus'];
 const FIELD_WAJIB = ['nama', 'fungsi'];
@@ -68,7 +71,7 @@ const getAll = async (req, res) => {
 
 const getById = async (req, res) => {
   try {
-    const data = await Model.findByPk(req.params.id);
+    const data = await Model.findByPk(req.params.id, { include: INCLUDE_DETAIL });
     if (!data) {
       return res.status(404).json({
         success: false,
