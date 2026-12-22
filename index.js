@@ -23,6 +23,8 @@ app.use('/api/immune-cells', require('./routes/immuneCellRoutes'));
 app.use('/api/antibodies', require('./routes/antibodyRoutes'));
 app.use('/api/antigens', require('./routes/antigenRoutes'));
 app.use('/api/references', require('./routes/referenceRoutes'));
+app.use('/api/mechanisms', require('./routes/immuneMechanismRoutes'));
+
 const PORT = process.env.PORT || 3000;
 
 // Listener hanya jalan di lokal, di Vercel app cukup diekspor
