@@ -1,5 +1,6 @@
 const { Op } = require('sequelize');
 const Model = require('../models/antibody');
+const Antigen = require('../models/antigen');
 
 // ===== Konfigurasi entitas =====
 const INCLUDE_DETAIL = [
@@ -143,4 +144,51 @@ const remove = async (req, res) => {
   }
 };
 
-module.exports = { getAll, getById, create, update, remove };
+const setAntigens = async (req, res) => {
+  try {
+    const data = await Model.findByPk(req.params.id);
+    if (!data) {
+      return res.status(404).json({
+        success: false,
+        message: `${NAMA_ENTITAS} tidak ditemukan`,
+      });
+    }
+
+    const { antigenIds } = req.body;
+    if (!Array.isArray(antigenIds)) {
+      return res.status(400).json({
+        success: false,
+        message: 'antigenIds harus berupa array id',
+      });
+    }
+
+    const ids = [...new Set(antigenIds.map(Number))];
+    if (ids.some((n) => !Number.isInteger(n) || n < 1)) {
+      return res.status(400).json({
+        success: false,
+        message: 'antigenIds berisi id yang tidak valid',
+      });
+    }
+
+    const jumlah = await Antigen.count({ where: { id: ids } });
+    if (jumlah !== ids.length) {
+      return res.status(400).json({
+        success: false,
+        message: 'Sebagian id antigen tidak ditemukan',
+      });
+    }
+
+    await data.setAntigens(ids);
+    const hasil = await Model.findByPk(data.id, { include: INCLUDE_DETAIL });
+
+    return res.json({
+      success: true,
+      message: 'Relasi antibodi dan antigen berhasil diperbarui',
+      data: hasil,
+    });
+  } catch (error) {
+    return tanganiError(res, error);
+  }
+};
+
+module.exports = { getAll, getById, create, update, remove, setAntigens };
