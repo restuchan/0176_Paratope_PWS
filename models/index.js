@@ -4,6 +4,7 @@ const Antibody = require('./antibody');
 const Antigen = require('./antigen');
 const ImmuneMechanism = require('./immuneMechanism');
 const Reference = require('./reference');
+const Bookmark = require('./bookmark');
 
 // Mekanisme <-> Sel imun
 ImmuneMechanism.belongsToMany(ImmuneCell, {
@@ -37,4 +38,8 @@ Reference.belongsToMany(ImmuneMechanism, {
   through: 'mechanism_references', foreignKey: 'reference_id', otherKey: 'mechanism_id', as: 'mechanisms',
 });
 
-module.exports = { User, ImmuneCell, Antibody, Antigen, ImmuneMechanism, Reference };
+// Pengguna <-> Bookmark
+User.hasMany(Bookmark, { foreignKey: 'user_id', as: 'bookmarks', onDelete: 'CASCADE' });
+Bookmark.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+
+module.exports = { User, ImmuneCell, Antibody, Antigen, ImmuneMechanism, Reference, Bookmark };
