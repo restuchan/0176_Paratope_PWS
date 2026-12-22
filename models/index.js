@@ -1,0 +1,40 @@
+const User = require('./user');
+const ImmuneCell = require('./immuneCell');
+const Antibody = require('./antibody');
+const Antigen = require('./antigen');
+const ImmuneMechanism = require('./immuneMechanism');
+const Reference = require('./reference');
+
+// Mekanisme <-> Sel imun
+ImmuneMechanism.belongsToMany(ImmuneCell, {
+  through: 'mechanism_cells', foreignKey: 'mechanism_id', otherKey: 'cell_id', as: 'cells',
+});
+ImmuneCell.belongsToMany(ImmuneMechanism, {
+  through: 'mechanism_cells', foreignKey: 'cell_id', otherKey: 'mechanism_id', as: 'mechanisms',
+});
+
+// Mekanisme <-> Antigen
+ImmuneMechanism.belongsToMany(Antigen, {
+  through: 'mechanism_antigens', foreignKey: 'mechanism_id', otherKey: 'antigen_id', as: 'antigens',
+});
+Antigen.belongsToMany(ImmuneMechanism, {
+  through: 'mechanism_antigens', foreignKey: 'antigen_id', otherKey: 'mechanism_id', as: 'mechanisms',
+});
+
+// Antibodi <-> Antigen
+Antibody.belongsToMany(Antigen, {
+  through: 'antibody_antigens', foreignKey: 'antibody_id', otherKey: 'antigen_id', as: 'antigens',
+});
+Antigen.belongsToMany(Antibody, {
+  through: 'antibody_antigens', foreignKey: 'antigen_id', otherKey: 'antibody_id', as: 'antibodies',
+});
+
+// Mekanisme <-> Referensi
+ImmuneMechanism.belongsToMany(Reference, {
+  through: 'mechanism_references', foreignKey: 'mechanism_id', otherKey: 'reference_id', as: 'references',
+});
+Reference.belongsToMany(ImmuneMechanism, {
+  through: 'mechanism_references', foreignKey: 'reference_id', otherKey: 'mechanism_id', as: 'mechanisms',
+});
+
+module.exports = { User, ImmuneCell, Antibody, Antigen, ImmuneMechanism, Reference };
