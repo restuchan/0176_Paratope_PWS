@@ -12,6 +12,24 @@ const register = async (req, res) => {
         message: 'nama, email, dan password wajib diisi',
       });
     }
+    // BARU: pastikan semua input berupa teks
+    if (
+      typeof nama !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'nama, email, dan password harus berupa teks',
+      });
+    }
+    // BARU: cek format email
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Format email tidak valid',
+      });
+    }
     if (password.length < 6) {
       return res.status(400).json({
         success: false,
@@ -64,6 +82,13 @@ const login = async (req, res) => {
         message: 'email dan password wajib diisi',
       });
     }
+    // BARU: pastikan input berupa teks
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'email dan password harus berupa teks',
+      });
+    }
 
     const user = await User.findOne({ where: { email } });
     const cocok = user && (await bcrypt.compare(password, user.password));
@@ -101,6 +126,13 @@ const refresh = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'refreshToken wajib diisi',
+      });
+    }
+    // BARU: pastikan refreshToken berupa teks
+    if (typeof refreshToken !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'refreshToken harus berupa teks',
       });
     }
 
