@@ -26,6 +26,10 @@ app.use('/api/references', require('./routes/referenceRoutes'));
 app.use('/api/mechanisms', require('./routes/immuneMechanismRoutes'));
 app.use('/api/bookmarks', require('./routes/bookmarkRoutes'));
 
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+app.use(notFound);
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 3000;
 
 // Listener hanya jalan di lokal, di Vercel app cukup diekspor
