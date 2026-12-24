@@ -43,4 +43,19 @@ Reference.belongsToMany(ImmuneMechanism, {
 User.hasMany(Bookmark, { foreignKey: 'user_id', as: 'bookmarks', onDelete: 'CASCADE' });
 Bookmark.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
+// Bersihkan bookmark dan gambar saat data utama dihapus
+const BERSIH_SAAT_HAPUS = [
+  [ImmuneCell, 'immune_cell'],
+  [Antibody, 'antibody'],
+  [Antigen, 'antigen'],
+  [ImmuneMechanism, 'mechanism'],
+];
+
+BERSIH_SAAT_HAPUS.forEach(([Model, tipe]) => {
+  Model.addHook('afterDestroy', async (instance) => {
+    await Bookmark.destroy({ where: { tipe, item_id: instance.id } });
+    await EntityImage.destroy({ where: { tipe, entity_id: instance.id } });
+  });
+});
+
 module.exports = { User, ImmuneCell, Antibody, Antigen, ImmuneMechanism, Reference, Bookmark, EntityImage };
