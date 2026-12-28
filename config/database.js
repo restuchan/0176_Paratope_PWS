@@ -3,8 +3,14 @@ const { Sequelize } = require('sequelize');
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-const sequelize = process.env.POSTGRES_URL
-  ? new Sequelize(process.env.POSTGRES_URL, {
+// Supabase menambahkan parameter query (sslmode, dll) pada POSTGRES_URL.
+// Dibuang agar pengaturan SSL diatur sepenuhnya oleh dialectOptions di bawah.
+const url = process.env.POSTGRES_URL
+  ? process.env.POSTGRES_URL.split('?')[0]
+  : null;
+
+const sequelize = url
+  ? new Sequelize(url, {
       dialect: 'postgres',
       dialectModule: require('pg'),
       logging: false,
