@@ -26,6 +26,37 @@ app.use('/api/references', require('./routes/referenceRoutes'));
 app.use('/api/mechanisms', require('./routes/immuneMechanismRoutes'));
 app.use('/api/bookmarks', require('./routes/bookmarkRoutes'));
 
+const swaggerSpec = require('./config/swagger');
+
+app.get('/api-docs.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  res.send(swaggerSpec);
+});
+
+app.get('/api-docs', (req, res) => {
+  res.send(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Paratope API — Swagger UI</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    window.onload = () => {
+      SwaggerUIBundle({
+        url: '/api-docs.json',
+        dom_id: '#swagger-ui',
+        persistAuthorization: true,
+      });
+    };
+  </script>
+</body>
+</html>`);
+});
+
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 app.use(notFound);
 app.use(errorHandler);
