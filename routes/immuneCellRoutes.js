@@ -1,6 +1,5 @@
 const express = require('express');
 const router = express.Router();
-router.param('id', validasiId);
 const c = require('../controller/immuneCellController');
 const verifyToken = require('../middleware/auth');
 const authorizeRole = require('../middleware/role');
@@ -8,6 +7,8 @@ const { uploadGambar } = require('../middleware/upload');
 const { buatImageController } = require('../controller/imageController');
 const { ImmuneCell } = require('../models');
 const validasiId = require('../middleware/validasiId');
+router.param('id', validasiId);
+
 
 
 const img = buatImageController({
