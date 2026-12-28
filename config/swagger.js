@@ -132,7 +132,7 @@ const swaggerSpec = {
       get: {
         tags: ['Immune Cells'],
         summary: 'Ambil semua sel imun',
-        parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }],
+        parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'OK' } },
       },
       post: {
@@ -209,7 +209,7 @@ const swaggerSpec = {
       get: {
         tags: ['Antibodies'],
         summary: 'Ambil semua antibodi',
-        parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }],
+        parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'OK' } },
       },
       post: {
@@ -307,7 +307,7 @@ const swaggerSpec = {
       get: {
         tags: ['Antigens'],
         summary: 'Ambil semua antigen',
-        parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }],
+        parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'OK' } },
       },
       post: {
@@ -350,7 +350,7 @@ const swaggerSpec = {
       get: {
         tags: ['References'],
         summary: 'Ambil semua referensi ilmiah',
-        parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }],
+        parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'OK' } },
       },
       post: {
@@ -393,7 +393,7 @@ const swaggerSpec = {
       get: {
         tags: ['Mechanisms'],
         summary: 'Ambil semua mekanisme imun',
-        parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }],
+        parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'OK' } },
       },
       post: {
