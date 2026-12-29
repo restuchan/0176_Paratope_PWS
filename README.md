@@ -131,3 +131,19 @@ Untuk pengujian interaktif tanpa Postman, langsung buka **[https://0176-paratope
 ### Akun Admin Default (Seeder)
 - **Email:** `admin@paratope.com`
 - **Password:** `admin123`
+
+## Pengujian melalui Swagger UI
+
+1. Buka https://0176-paratope-pws.vercel.app/api-docs (atau http://localhost:3000/api-docs jika lokal).
+2. Jalankan `POST /api/auth/login` dengan email `admin@paratope.com` dan password `admin123`.
+3. Salin nilai `token` dari respons.
+4. Klik tombol **Authorize**, tempel token, lalu klik Authorize dan Close.
+5. Coba endpoint lain lewat **Try it out**, lalu **Execute**.
+
+## Requirement
+
+- Node.js 18 atau lebih baru (dikembangkan dengan Node.js 22)
+- npm
+- PostgreSQL (lokal atau Supabase)
+- Git
+- Postman (opsional, untuk pengujian selain Swagger)
