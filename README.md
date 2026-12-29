@@ -126,7 +126,7 @@ Authorization: Bearer <access_token>
 | `/api/mechanisms` | `GET`, `GET /:id` / `POST`, `PUT`, `DELETE` | Kelola mekanisme imun | Login / Admin |
 | `/api/bookmarks` | `GET`, `POST`, `DELETE /:id` | Kelola bookmark pribadi | Login |
 
-Untuk pengujian interaktif tanpa Postman, langsung buka **[https://0176-paratope-pws.vercel.app/api-docs](https://0176-paratope-pws.vercel.app/api-docs)**, login melalui `POST /api/auth/login`, salin `accessToken`, lalu tempel pada tombol **Authorize**.
+Untuk pengujian interaktif tanpa Postman, langsung buka **[https://0176-paratope-pws.vercel.app/api-docs](https://0176-paratope-pws.vercel.app/api-docs)**, login melalui `POST /api/auth/login`, salin `Token`, lalu tempel pada tombol **Authorize**.
 
 ### Akun Admin Default (Seeder)
 - **Email:** `admin@paratope.com`
