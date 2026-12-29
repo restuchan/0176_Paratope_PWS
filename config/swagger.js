@@ -76,7 +76,7 @@ const swaggerSpec = {
           },
         },
         responses: {
-          200: { description: 'Login berhasil (mengembalikan accessToken & refreshToken)' },
+          200: { description: 'Login berhasil (mengembalikan Token & refreshToken)' },
           401: { description: 'Kredensial salah' },
         },
       },
@@ -188,7 +188,7 @@ const swaggerSpec = {
               schema: {
                 type: 'object',
                 properties: {
-                  image: { type: 'string', format: 'binary' },
+                  gambar: { type: 'string', format: 'binary' },
                 },
               },
             },
@@ -286,7 +286,7 @@ const swaggerSpec = {
               schema: {
                 type: 'object',
                 properties: {
-                  image: { type: 'string', format: 'binary' },
+                  gambar: { type: 'string', format: 'binary' },
                 },
               },
             },
